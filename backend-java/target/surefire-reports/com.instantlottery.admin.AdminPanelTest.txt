@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.instantlottery.admin.AdminPanelTest
--------------------------------------------------------------------------------
-Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.198 s -- in com.instantlottery.admin.AdminPanelTest
