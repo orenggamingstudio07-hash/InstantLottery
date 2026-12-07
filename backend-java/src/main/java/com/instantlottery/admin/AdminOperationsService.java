@@ -2,6 +2,7 @@ package com.instantlottery.admin;
 
 import com.instantlottery.bet.Bet;
 import com.instantlottery.bet.BetRepository;
+import com.instantlottery.bet.BetResponse;
 import com.instantlottery.bet.BetStatus;
 import com.instantlottery.bet.SelectionType;
 import com.instantlottery.common.BusinessException;
@@ -272,8 +273,13 @@ public class AdminOperationsService {
                 })
                 .filter(b -> {
                     if (uq.isEmpty()) return true;
+                    Round r = roundMap.get(b.getRoundId());
                     User u = userMap.get(b.getUserId());
-                    return (u != null && (u.getUsername().toLowerCase().contains(uq)
+                    String betNum = resolveBetNumber(b, r).toLowerCase();
+                    return betNum.contains(uq)
+                            || b.getId().toString().toLowerCase().contains(uq)
+                            || (b.getClientBetId() != null && b.getClientBetId().toLowerCase().contains(uq))
+                            || (u != null && (u.getUsername().toLowerCase().contains(uq)
                             || (u.getEmail() != null && u.getEmail().toLowerCase().contains(uq))))
                             || b.getUserId().toString().toLowerCase().contains(uq);
                 })
@@ -286,6 +292,7 @@ public class AdminOperationsService {
             User u = userMap.get(b.getUserId());
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("betId", b.getId());
+            m.put("betNumber", resolveBetNumber(b, r));
             m.put("userId", b.getUserId());
             m.put("username", u != null ? u.getUsername() : b.getUserId().toString());
             m.put("roundId", b.getRoundId());
@@ -318,6 +325,7 @@ public class AdminOperationsService {
 
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("betId", b.getId());
+        m.put("betNumber", resolveBetNumber(b, r));
         m.put("userId", b.getUserId());
         m.put("username", u != null ? u.getUsername() : b.getUserId().toString());
         m.put("userEmail", u != null ? u.getEmail() : null);
@@ -1008,6 +1016,10 @@ public class AdminOperationsService {
             UserStatus status,
             String mobileNumber
     ) {
+    }
+
+    private String resolveBetNumber(Bet bet, Round round) {
+        return BetResponse.from(bet, round).betNumber();
     }
 
     private <T> List<T> paginateList(List<T> list, int page, int size) {

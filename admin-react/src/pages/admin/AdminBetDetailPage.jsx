@@ -47,7 +47,7 @@ export default function AdminBetDetailPage() {
   return (
     <AdminLayout
       title="Bet Details"
-      subtitle={`Bet ID: ${betId}`}
+      subtitle={`Bet ID: ${bet?.betNumber || betId}`}
       actions={
         <Link to="/admin/bets" className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Bets
@@ -66,7 +66,7 @@ export default function AdminBetDetailPage() {
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
               <div><span className="text-slate-500">Player:</span> <strong>{bet.username}</strong></div>
-              <div><span className="text-slate-500">Period:</span> <strong className="font-mono">{bet.periodNumber}</strong></div>
+              <div><span className="text-slate-500">Round ID:</span> <strong className="font-mono">{bet.periodNumber}</strong></div>
               <div><span className="text-slate-500">Selection:</span> <strong>{bet.selectionType} {bet.selectedNumber ?? ''}</strong></div>
               <div><span className="text-slate-500">Result Number:</span> <strong>{bet.resultNumber ?? 'Pending'}</strong></div>
               <div><span className="text-slate-500">Stake:</span> <strong>{formatCredits(bet.stakeMinor)}</strong></div>

@@ -117,17 +117,7 @@ public class BetService {
             totalStake = Math.addExact(totalStake, item.stakeMinor());
         }
 
-        Wallet updatedWallet = walletService.debitForBet(
-                userId,
-                totalStake,
-                round.getId().toString(),
-                "BET:" + userId + ":" + request.clientBetId()
-        );
-
-        long balanceAfter = updatedWallet.getAvailableBalanceMinor();
-        long balanceBefore = balanceAfter + totalStake;
-
-        List<Bet> savedBets = new ArrayList<>();
+        List<Bet> pendingBets = new ArrayList<>();
         for (BetItemRequest item : request.items()) {
             Bet bet = new Bet();
             bet.setBetNumber(generateUniqueBetNumber(now));
@@ -142,6 +132,25 @@ public class BetService {
             bet.setStatus(BetStatus.PENDING);
             bet.setPayoutMinor(0L);
             bet.setClientBetId(request.clientBetId());
+            pendingBets.add(bet);
+        }
+
+        String betRef = pendingBets.stream()
+                .map(Bet::getBetNumber)
+                .collect(Collectors.joining(","));
+
+        Wallet updatedWallet = walletService.debitForBet(
+                userId,
+                totalStake,
+                betRef,
+                "BET:" + userId + ":" + request.clientBetId()
+        );
+
+        long balanceAfter = updatedWallet.getAvailableBalanceMinor();
+        long balanceBefore = balanceAfter + totalStake;
+
+        List<Bet> savedBets = new ArrayList<>();
+        for (Bet bet : pendingBets) {
             bet.setWalletBalanceBeforeMinor(balanceBefore);
             bet.setWalletBalanceAfterMinor(balanceAfter);
             savedBets.add(betRepository.save(bet));

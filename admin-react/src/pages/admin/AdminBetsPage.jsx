@@ -42,9 +42,9 @@ export default function AdminBetsPage() {
   }, [loadBets]);
 
   const columns = [
-    { key: 'betId', label: 'Bet ID', render: (b) => <span className="font-mono text-xs">{b.betId.slice(0, 8)}...</span> },
+    { key: 'betId', label: 'Bet ID', render: (b) => <span className="font-mono text-xs font-semibold text-slate-800">{b.betNumber || b.betId}</span> },
     { key: 'username', label: 'User', render: (b) => <Link to={`/admin/users/${b.userId}`} className="text-[#F58220] font-semibold hover:underline">{b.username}</Link> },
-    { key: 'periodNumber', label: 'Period', render: (b) => <span className="font-mono">{b.periodNumber || '—'}</span> },
+    { key: 'periodNumber', label: 'Round ID', render: (b) => <span className="font-mono">{b.periodNumber || '—'}</span> },
     { key: 'gameMode', label: 'Mode' },
     { key: 'selectionType', label: 'Bet Type' },
     { key: 'selectedNumber', label: 'Num', render: (b) => b.selectedNumber ?? '—' },
@@ -75,7 +75,7 @@ export default function AdminBetsPage() {
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
             type="text"
-            placeholder="Username / ID..."
+            placeholder="Username / Bet ID..."
             value={filters.userSearch}
             onChange={(e) => { setPage(0); setFilters({ ...filters, userSearch: e.target.value }); }}
             className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-xs"
@@ -83,7 +83,7 @@ export default function AdminBetsPage() {
         </div>
         <input
           type="text"
-          placeholder="Period number"
+          placeholder="Round ID"
           value={filters.periodNumber}
           onChange={(e) => { setPage(0); setFilters({ ...filters, periodNumber: e.target.value }); }}
           className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
