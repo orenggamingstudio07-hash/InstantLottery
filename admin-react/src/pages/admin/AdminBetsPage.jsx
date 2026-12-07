@@ -52,7 +52,29 @@ export default function AdminBetsPage() {
     { key: 'multiplier', label: 'Mult', render: (b) => `${b.multiplier}x` },
     { key: 'resultNumber', label: 'Result', render: (b) => b.resultNumber ?? '—' },
     { key: 'payoutMinor', label: 'Payout', render: (b) => formatCredits(b.payoutMinor) },
+    {
+      key: 'netProfitMinor',
+      label: 'Win / Loss',
+      render: (b) => {
+        if (b.status === 'WON') {
+          const net = b.netProfitMinor ?? (b.payoutMinor - b.stakeMinor);
+          return (
+            <span className="font-bold text-[#16A34A]">
+              +{formatCredits(b.payoutMinor)} <span className="text-[11px] font-medium">(Net +{formatCredits(net)})</span>
+            </span>
+          );
+        }
+        if (b.status === 'LOST') {
+          return <span className="font-bold text-[#DC2626]">-{formatCredits(b.stakeMinor)}</span>;
+        }
+        if (b.status === 'REFUNDED') {
+          return <span className="font-semibold text-amber-600">Refunded {formatCredits(b.stakeMinor)}</span>;
+        }
+        return <span className="text-slate-400">Pending</span>;
+      },
+    },
     { key: 'status', label: 'Status', render: (b) => <StatusBadge value={b.status} /> },
+    { key: 'settledAt', label: 'Settled', render: (b) => (b.settledAt ? formatDateTime(b.settledAt) : 'Pending') },
     { key: 'createdAt', label: 'Created', render: (b) => formatDateTime(b.createdAt) },
     {
       key: 'action',

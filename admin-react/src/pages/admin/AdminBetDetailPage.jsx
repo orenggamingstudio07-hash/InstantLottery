@@ -68,9 +68,25 @@ export default function AdminBetDetailPage() {
               <div><span className="text-slate-500">Player:</span> <strong>{bet.username}</strong></div>
               <div><span className="text-slate-500">Round ID:</span> <strong className="font-mono">{bet.periodNumber}</strong></div>
               <div><span className="text-slate-500">Selection:</span> <strong>{bet.selectionType} {bet.selectedNumber ?? ''}</strong></div>
+              <div><span className="text-slate-500">Round Status:</span> <StatusBadge value={bet.roundStatus || 'PENDING'} /></div>
               <div><span className="text-slate-500">Result Number:</span> <strong>{bet.resultNumber ?? 'Pending'}</strong></div>
               <div><span className="text-slate-500">Stake:</span> <strong>{formatCredits(bet.stakeMinor)}</strong></div>
               <div><span className="text-slate-500">Payout:</span> <strong>{formatCredits(bet.payoutMinor)}</strong></div>
+              <div>
+                <span className="text-slate-500">Win / Loss:</span>{' '}
+                {bet.status === 'WON' ? (
+                  <strong className="text-[#16A34A]">
+                    +{formatCredits(bet.payoutMinor)} (Net +{formatCredits(bet.netProfitMinor ?? (bet.payoutMinor - bet.stakeMinor))})
+                  </strong>
+                ) : bet.status === 'LOST' ? (
+                  <strong className="text-[#DC2626]">-{formatCredits(bet.stakeMinor)}</strong>
+                ) : bet.status === 'REFUNDED' ? (
+                  <strong className="text-amber-600">Refunded {formatCredits(bet.stakeMinor)}</strong>
+                ) : (
+                  <strong className="text-slate-400">Pending</strong>
+                )}
+              </div>
+              <div><span className="text-slate-500">Settled At:</span> <strong>{bet.settledAt ? formatDateTime(bet.settledAt) : 'Pending'}</strong></div>
               <div><span className="text-slate-500">Balance Before:</span> <strong>{formatCredits(bet.walletBalanceBeforeMinor)}</strong></div>
               <div><span className="text-slate-500">Balance After:</span> <strong>{formatCredits(bet.walletBalanceAfterMinor)}</strong></div>
               <div><span className="text-slate-500">IP Address:</span> <strong className="font-mono">{bet.ipAddress || '—'}</strong></div>

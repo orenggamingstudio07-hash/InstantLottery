@@ -670,6 +670,11 @@ export default function InstantLotteryPage() {
                         <span className="text-[11px] font-semibold text-indigo-600">
                           Stake: {b.stakeMinor.toLocaleString()}
                         </span>
+                        {b.roundResultNumber !== null && b.roundResultNumber !== undefined && (
+                          <span className="text-[11px] text-slate-500">
+                            Result: <strong className="text-slate-700">{b.roundResultNumber}</strong>
+                          </span>
+                        )}
                       </div>
                       <div
                         className={`font-bold ${b.status === 'WON'
@@ -679,7 +684,11 @@ export default function InstantLotteryPage() {
                             : 'text-orange-600'
                           }`}
                       >
-                        {b.status === 'WON' ? `+${b.payoutMinor.toLocaleString()}` : b.status}
+                        {b.status === 'WON'
+                          ? `WON +${b.payoutMinor.toLocaleString()}`
+                          : b.status === 'LOST'
+                            ? `LOST -${b.stakeMinor.toLocaleString()}`
+                            : b.status}
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-200/70 pt-1.5">

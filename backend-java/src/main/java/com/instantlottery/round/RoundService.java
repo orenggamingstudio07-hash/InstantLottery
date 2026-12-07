@@ -186,7 +186,8 @@ public class RoundService {
                     betRepository.save(bet);
 
                     if (cappedPayout > 0) {
-                        walletService.creditWin(userId, cappedPayout, bet.getId().toString());
+                        String betRef = bet.getBetNumber() != null ? bet.getBetNumber() : bet.getId().toString();
+                        walletService.creditWin(userId, cappedPayout, betRef);
                     }
                 } else {
                     bet.setStatus(BetStatus.LOST);

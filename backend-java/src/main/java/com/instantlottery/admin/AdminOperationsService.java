@@ -303,12 +303,18 @@ public class AdminOperationsService {
             m.put("stakeMinor", b.getStakeMinor());
             m.put("multiplier", b.getMultiplier());
             m.put("resultNumber", r != null ? r.getResultNumber() : null);
+            m.put("roundStatus", r != null ? r.getStatus() : null);
             m.put("payoutMinor", b.getPayoutMinor());
+            long netProfit = b.getStatus() == BetStatus.WON
+                    ? (b.getPayoutMinor() - b.getStakeMinor())
+                    : (b.getStatus() == BetStatus.LOST ? -b.getStakeMinor() : 0L);
+            m.put("netProfitMinor", netProfit);
             m.put("status", b.getStatus());
             m.put("riskFlagged", b.isRiskFlagged());
             m.put("riskReason", b.getRiskReason());
             m.put("supportNote", b.getSupportNote());
             m.put("createdAt", b.getCreatedAt());
+            m.put("settledAt", b.getSettledAt());
             return m;
         }).toList();
 
@@ -343,6 +349,10 @@ public class AdminOperationsService {
         m.put("stakeMinor", b.getStakeMinor());
         m.put("multiplier", b.getMultiplier());
         m.put("payoutMinor", b.getPayoutMinor());
+        long netProfit = b.getStatus() == BetStatus.WON
+                ? (b.getPayoutMinor() - b.getStakeMinor())
+                : (b.getStatus() == BetStatus.LOST ? -b.getStakeMinor() : 0L);
+        m.put("netProfitMinor", netProfit);
         m.put("status", b.getStatus());
         m.put("clientBetId", b.getClientBetId());
         m.put("ipAddress", b.getIpAddress() != null ? b.getIpAddress() : (u != null ? u.getLastLoginIp() : null));
