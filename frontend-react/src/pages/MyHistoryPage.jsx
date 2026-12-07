@@ -115,7 +115,9 @@ export default function MyHistoryPage() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-slate-500">
-                      <span>Stake: {b.stakeMinor.toLocaleString()}</span>
+                      <span className="font-semibold text-indigo-600">
+                        Stake: {b.stakeMinor.toLocaleString()}
+                      </span>
                       <span className={b.payoutMinor > 0 ? 'text-emerald-600 font-bold' : ''}>
                         Payout: {b.payoutMinor.toLocaleString()}
                       </span>

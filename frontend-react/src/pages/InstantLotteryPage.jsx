@@ -677,7 +677,7 @@ export default function InstantLotteryPage() {
                         <span className="font-bold text-slate-800">
                           {b.selectionType}{b.selectedNumber !== null ? ` #${b.selectedNumber}` : ''}
                         </span>
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] font-semibold text-indigo-600">
                           Stake: {b.stakeMinor.toLocaleString()}
                         </span>
                       </div>
