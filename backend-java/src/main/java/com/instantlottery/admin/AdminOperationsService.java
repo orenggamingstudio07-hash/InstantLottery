@@ -278,6 +278,8 @@ public class AdminOperationsService {
                     String betNum = resolveBetNumber(b, r).toLowerCase();
                     return betNum.contains(uq)
                             || b.getId().toString().toLowerCase().contains(uq)
+                            || (r != null && r.getPeriodNumber() != null && r.getPeriodNumber().toLowerCase().contains(uq))
+                            || b.getRoundId().toString().toLowerCase().contains(uq)
                             || (b.getClientBetId() != null && b.getClientBetId().toLowerCase().contains(uq))
                             || (u != null && (u.getUsername().toLowerCase().contains(uq)
                             || (u.getEmail() != null && u.getEmail().toLowerCase().contains(uq))))

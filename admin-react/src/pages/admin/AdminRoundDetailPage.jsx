@@ -133,7 +133,7 @@ export default function AdminRoundDetailPage() {
 
           <DataTable
             columns={[
-              { key: 'betId', label: 'Bet ID', render: (b) => <Link to={`/admin/bets/${b.betId}`} className="text-[#F58220] font-mono text-xs hover:underline">{b.betId.slice(0, 8)}...</Link> },
+              { key: 'betId', label: 'Bet ID', render: (b) => <Link to={`/admin/bets/${b.betId}`} className="text-[#F58220] font-mono text-xs font-semibold hover:underline">{b.betNumber || b.betId}</Link> },
               { key: 'username', label: 'Player' },
               { key: 'selectionType', label: 'Type' },
               { key: 'selectedNumber', label: 'Number', render: (b) => b.selectedNumber ?? '—' },
