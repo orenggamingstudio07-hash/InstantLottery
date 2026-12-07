@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import apiClient, { extractApiError } from '../api/client';
 import { useToastStore } from '../store/toastStore';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
+import CopyButton from '../components/CopyButton';
 
 export default function MyHistoryPage() {
   const [bets, setBets] = useState([]);
@@ -69,13 +70,31 @@ export default function MyHistoryPage() {
                     key={b.betId}
                     className="rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs space-y-1.5"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-800">
-                        {b.periodNumber || 'Round'} • {b.gameMode}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-800 inline-flex items-center gap-1 flex-wrap">
+                        <span className="text-slate-500 font-normal">Round ID:</span>
+                        <span className="font-mono">{b.periodNumber || '—'}</span>
+                        <CopyButton
+                          value={b.periodNumber}
+                          label="Round ID"
+                          className="text-slate-400 hover:text-slate-700 hover:bg-slate-200/70"
+                          iconClassName="w-3 h-3"
+                        />
+                        <span>• {b.gameMode}</span>
                       </span>
-                      <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${statusBadge}`}>
+                      <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${statusBadge}`}>
                         {b.status}
                       </span>
+                    </div>
+                    <div className="flex items-center gap-1 text-[11px] text-slate-500">
+                      <span>Bet ID:</span>
+                      <span className="font-mono font-semibold text-slate-700">{b.betNumber || b.betId}</span>
+                      <CopyButton
+                        value={b.betNumber || b.betId}
+                        label="Bet ID"
+                        className="text-slate-400 hover:text-slate-700 hover:bg-slate-200/70"
+                        iconClassName="w-3 h-3"
+                      />
                     </div>
                     <div className="flex items-center justify-between text-slate-600">
                       <span>

@@ -20,12 +20,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.security.SecureRandom;
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 public class BetService {
+
+    private static final SecureRandom BET_ID_RNG = new SecureRandom();
+    private static final String BET_ID_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    private static final DateTimeFormatter BET_DATE_FMT = DateTimeFormatter.ofPattern("yyyyMMdd").withZone(ZoneOffset.UTC);
 
     private final BetRepository betRepository;
     private final RoundRepository roundRepository;
@@ -123,6 +130,7 @@ public class BetService {
         List<Bet> savedBets = new ArrayList<>();
         for (BetItemRequest item : request.items()) {
             Bet bet = new Bet();
+            bet.setBetNumber(generateUniqueBetNumber(now));
             bet.setUserId(userId);
             bet.setRoundId(round.getId());
             bet.setSelectionType(item.selectionType());
@@ -176,6 +184,15 @@ public class BetService {
                 updatedWallet.getAvailableBalanceMinor(),
                 savedBets.stream().map(b -> BetResponse.from(b, round)).toList()
         );
+    }
+
+    private String generateUniqueBetNumber(Instant now) {
+        String datePart = BET_DATE_FMT.format(now);
+        StringBuilder code = new StringBuilder(6);
+        for (int i = 0; i < 6; i++) {
+            code.append(BET_ID_ALPHABET.charAt(BET_ID_RNG.nextInt(BET_ID_ALPHABET.length())));
+        }
+        return "BET-" + datePart + "-" + code;
     }
 
     @Transactional(readOnly = true)

@@ -3,6 +3,7 @@ package com.instantlottery.bet;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
@@ -19,6 +20,9 @@ public class Bet {
 
     @Id
     private UUID id = UUID.randomUUID();
+
+    @Indexed(unique = true, sparse = true)
+    private String betNumber;
 
     private UUID userId;
 
@@ -58,6 +62,8 @@ public class Bet {
 
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
+    public String getBetNumber() { return betNumber; }
+    public void setBetNumber(String betNumber) { this.betNumber = betNumber; }
     public UUID getUserId() { return userId; }
     public void setUserId(UUID userId) { this.userId = userId; }
     public UUID getRoundId() { return roundId; }

@@ -1,5 +1,6 @@
 import { Trophy, X } from 'lucide-react';
 import NumberBall from './NumberBall';
+import CopyButton from './CopyButton';
 
 export default function ResultModal({ resultEvent, onClose }) {
   if (!resultEvent) return null;
@@ -29,7 +30,16 @@ export default function ResultModal({ resultEvent, onClose }) {
         <h3 className={`text-xl font-extrabold mb-1 ${won ? 'text-emerald-600' : 'text-slate-800'}`}>
           {won ? 'You Won!' : 'Better Luck Next Time'}
         </h3>
-        <p className="text-xs text-slate-500 mb-4">Period {resultEvent.periodNumber}</p>
+        <div className="inline-flex items-center justify-center gap-1 text-xs text-slate-500 mb-4">
+          <span>Round ID</span>
+          <span className="font-mono font-semibold text-slate-700">{resultEvent.periodNumber}</span>
+          <CopyButton
+            value={resultEvent.periodNumber}
+            label="Round ID"
+            className="text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+            iconClassName="w-3 h-3"
+          />
+        </div>
 
         <div className="flex justify-center mb-4">
           <NumberBall number={resultEvent.resultNumber} size="lg" />

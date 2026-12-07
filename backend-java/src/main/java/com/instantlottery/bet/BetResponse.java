@@ -9,6 +9,7 @@ import java.util.UUID;
 
 public record BetResponse(
         UUID betId,
+        String betNumber,
         UUID roundId,
         GameModeCode gameMode,
         String periodNumber,
@@ -23,8 +24,12 @@ public record BetResponse(
         Instant settledAt
 ) {
     public static BetResponse from(Bet bet, Round round) {
+        String resolvedBetNumber = bet.getBetNumber() != null && !bet.getBetNumber().isBlank()
+                ? bet.getBetNumber()
+                : "BET-" + bet.getId().toString().replace("-", "").substring(0, 8).toUpperCase();
         return new BetResponse(
                 bet.getId(),
+                resolvedBetNumber,
                 bet.getRoundId(),
                 round != null ? round.getGameMode() : null,
                 round != null ? round.getPeriodNumber() : null,
