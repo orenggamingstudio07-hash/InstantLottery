@@ -24,6 +24,7 @@ import HowToPlayModal from '../components/HowToPlayModal';
 import ResultModal from '../components/ResultModal';
 import BetPopupModal from '../components/BetPopupModal';
 import CopyButton from '../components/CopyButton';
+import { formatBetId } from '../utils/formatBetId';
 
 export function exitGame(closeUrl) {
   if (!closeUrl) return window.close();
@@ -100,13 +101,13 @@ export default function InstantLotteryPage() {
   useLotterySocket(() => {
     loadHistory(historyTab, 0, selectedMode);
     if (isAuthenticated) {
-      fetchWalletBalance().catch(() => {});
+      fetchWalletBalance().catch(() => { });
     }
   });
 
   useEffect(() => {
     if (isAuthenticated) {
-      fetchWalletBalance().catch(() => {});
+      fetchWalletBalance().catch(() => { });
     }
   }, [fetchWalletBalance, isAuthenticated]);
 
@@ -184,7 +185,7 @@ export default function InstantLotteryPage() {
       setPopupSelection(null);
       setBetConfirmedInfo({
         periodNumber: currentRound.periodNumber,
-        betNumber: res.data?.bets?.[0]?.betNumber || res.data?.bets?.[0]?.betId || '',
+        betNumber: res.data?.bets?.[0] ? formatBetId(res.data.bets[0]) : '',
         pick: placedPick,
         stakeMinor: res.data.totalStakeMinor,
       });
@@ -238,9 +239,8 @@ export default function InstantLotteryPage() {
     <div className="min-h-screen py-3 px-3 flex justify-center bg-[#f5f6fa]">
       {showIntro && (
         <div
-          className={`fixed inset-0 z-50 pointer-events-none flex flex-col items-center justify-center bg-gradient-to-b from-orange-600 via-orange-500 to-amber-500 transition-opacity duration-350 ${
-            introFading ? 'opacity-0' : 'opacity-100'
-          }`}
+          className={`fixed inset-0 z-50 pointer-events-none flex flex-col items-center justify-center bg-gradient-to-b from-orange-600 via-orange-500 to-amber-500 transition-opacity duration-350 ${introFading ? 'opacity-0' : 'opacity-100'
+            }`}
           aria-hidden="true"
         >
           <img
@@ -373,16 +373,14 @@ export default function InstantLotteryPage() {
                   setSelectedMode(m.code);
                   setHistoryPage(0);
                 }}
-                className={`py-2.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1.5 transition ${
-                  active
-                    ? 'bg-gradient-to-b from-orange-500 to-amber-500 text-white shadow-sm'
-                    : 'text-slate-500 hover:bg-orange-50'
-                }`}
+                className={`py-2.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1.5 transition ${active
+                  ? 'bg-gradient-to-b from-orange-500 to-amber-500 text-white shadow-sm'
+                  : 'text-slate-500 hover:bg-orange-50'
+                  }`}
               >
                 <span
-                  className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                    active ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-400'
-                  }`}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center ${active ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-400'
+                    }`}
                 >
                   <Clock className="w-4 h-4" />
                 </span>
@@ -478,9 +476,8 @@ export default function InstantLotteryPage() {
               type="button"
               disabled={isLocked}
               onClick={() => handleSelectChoice('GREEN')}
-              className={`py-2.5 rounded-tl-md rounded-tr-md rounded-bl-2xl rounded-br-md font-bold text-sm text-white bg-gradient-to-b from-emerald-500 to-emerald-600 transition disabled:opacity-45 disabled:cursor-not-allowed ${
-                isSelected('GREEN') ? 'ring-2 ring-orange-500 ring-offset-2 scale-[1.02] shadow-md' : 'opacity-95 hover:opacity-100'
-              }`}
+              className={`py-2.5 rounded-tl-md rounded-tr-md rounded-bl-2xl rounded-br-md font-bold text-sm text-white bg-gradient-to-b from-emerald-500 to-emerald-600 transition disabled:opacity-45 disabled:cursor-not-allowed ${isSelected('GREEN') ? 'ring-2 ring-orange-500 ring-offset-2 scale-[1.02] shadow-md' : 'opacity-95 hover:opacity-100'
+                }`}
             >
               Green
             </button>
@@ -489,9 +486,8 @@ export default function InstantLotteryPage() {
               type="button"
               disabled={isLocked}
               onClick={() => handleSelectChoice('VIOLET')}
-              className={`py-2.5 rounded-md font-bold text-sm text-white bg-gradient-to-b from-purple-500 to-purple-600 transition disabled:opacity-45 disabled:cursor-not-allowed ${
-                isSelected('VIOLET') ? 'ring-2 ring-orange-500 ring-offset-2 scale-[1.02] shadow-md' : 'opacity-95 hover:opacity-100'
-              }`}
+              className={`py-2.5 rounded-md font-bold text-sm text-white bg-gradient-to-b from-purple-500 to-purple-600 transition disabled:opacity-45 disabled:cursor-not-allowed ${isSelected('VIOLET') ? 'ring-2 ring-orange-500 ring-offset-2 scale-[1.02] shadow-md' : 'opacity-95 hover:opacity-100'
+                }`}
             >
               Violet
             </button>
@@ -500,9 +496,8 @@ export default function InstantLotteryPage() {
               type="button"
               disabled={isLocked}
               onClick={() => handleSelectChoice('RED')}
-              className={`py-2.5 rounded-tl-md rounded-tr-2xl rounded-bl-md rounded-br-md font-bold text-sm text-white bg-gradient-to-b from-rose-500 to-rose-600 transition disabled:opacity-45 disabled:cursor-not-allowed ${
-                isSelected('RED') ? 'ring-2 ring-orange-500 ring-offset-2 scale-[1.02] shadow-md' : 'opacity-95 hover:opacity-100'
-              }`}
+              className={`py-2.5 rounded-tl-md rounded-tr-2xl rounded-bl-md rounded-br-md font-bold text-sm text-white bg-gradient-to-b from-rose-500 to-rose-600 transition disabled:opacity-45 disabled:cursor-not-allowed ${isSelected('RED') ? 'ring-2 ring-orange-500 ring-offset-2 scale-[1.02] shadow-md' : 'opacity-95 hover:opacity-100'
+                }`}
             >
               Red
             </button>
@@ -529,9 +524,8 @@ export default function InstantLotteryPage() {
               type="button"
               disabled={isLocked}
               onClick={() => handleSelectChoice('BIG')}
-              className={`py-2.5 rounded-l-full font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500 transition disabled:opacity-45 disabled:cursor-not-allowed ${
-                isSelected('BIG') ? 'brightness-110' : 'hover:brightness-105'
-              }`}
+              className={`py-2.5 rounded-l-full font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-orange-500 transition disabled:opacity-45 disabled:cursor-not-allowed ${isSelected('BIG') ? 'brightness-110' : 'hover:brightness-105'
+                }`}
             >
               Big
             </button>
@@ -540,9 +534,8 @@ export default function InstantLotteryPage() {
               type="button"
               disabled={isLocked}
               onClick={() => handleSelectChoice('SMALL')}
-              className={`py-2.5 rounded-r-full font-bold text-sm text-white bg-gradient-to-r from-sky-500 to-blue-500 transition disabled:opacity-45 disabled:cursor-not-allowed ${
-                isSelected('SMALL') ? 'brightness-110' : 'hover:brightness-105'
-              }`}
+              className={`py-2.5 rounded-r-full font-bold text-sm text-white bg-gradient-to-r from-sky-500 to-blue-500 transition disabled:opacity-45 disabled:cursor-not-allowed ${isSelected('SMALL') ? 'brightness-110' : 'hover:brightness-105'
+                }`}
             >
               Small
             </button>
@@ -558,11 +551,10 @@ export default function InstantLotteryPage() {
                 setHistoryTab('GAME');
                 setHistoryPage(0);
               }}
-              className={`py-1.5 rounded-lg text-xs font-bold transition ${
-                historyTab === 'GAME'
-                  ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`py-1.5 rounded-lg text-xs font-bold transition ${historyTab === 'GAME'
+                ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               Game History
             </button>
@@ -572,11 +564,10 @@ export default function InstantLotteryPage() {
                 setHistoryTab('MY');
                 setHistoryPage(0);
               }}
-              className={`py-1.5 rounded-lg text-xs font-bold transition ${
-                historyTab === 'MY'
-                  ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+              className={`py-1.5 rounded-lg text-xs font-bold transition ${historyTab === 'MY'
+                ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+                }`}
             >
               My History
             </button>
@@ -606,8 +597,8 @@ export default function InstantLotteryPage() {
                         r.resultNumber === 0 || r.resultNumber === 5
                           ? 'text-purple-600'
                           : [1, 3, 7, 9].includes(r.resultNumber)
-                          ? 'text-emerald-600'
-                          : 'text-rose-600';
+                            ? 'text-emerald-600'
+                            : 'text-rose-600';
 
                       return (
                         <tr key={r.roundId}>
@@ -634,13 +625,12 @@ export default function InstantLotteryPage() {
                                 <span
                                   key={c}
                                   title={c}
-                                  className={`w-3 h-3 rounded-full inline-block ${
-                                    c === 'GREEN'
-                                      ? 'bg-emerald-500'
-                                      : c === 'RED'
+                                  className={`w-3 h-3 rounded-full inline-block ${c === 'GREEN'
+                                    ? 'bg-emerald-500'
+                                    : c === 'RED'
                                       ? 'bg-rose-500'
                                       : 'bg-purple-500'
-                                  }`}
+                                    }`}
                                 />
                               ))}
                             </div>
@@ -682,13 +672,12 @@ export default function InstantLotteryPage() {
                         </span>
                       </div>
                       <div
-                        className={`font-bold ${
-                          b.status === 'WON'
-                            ? 'text-emerald-600'
-                            : b.status === 'LOST'
+                        className={`font-bold ${b.status === 'WON'
+                          ? 'text-emerald-600'
+                          : b.status === 'LOST'
                             ? 'text-rose-600'
                             : 'text-orange-600'
-                        }`}
+                          }`}
                       >
                         {b.status === 'WON' ? `+${b.payoutMinor.toLocaleString()}` : b.status}
                       </div>
@@ -708,9 +697,9 @@ export default function InstantLotteryPage() {
                     <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span>Bet ID</span>
                       <span className="inline-flex items-center gap-1 font-mono font-medium text-slate-700">
-                        {b.betNumber || b.betId}
+                        {formatBetId(b)}
                         <CopyButton
-                          value={b.betNumber || b.betId}
+                          value={formatBetId(b)}
                           label="Bet ID"
                           className="text-slate-500 hover:text-orange-600 hover:bg-orange-50"
                           iconClassName="w-3.5 h-3.5"

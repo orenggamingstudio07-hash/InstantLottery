@@ -5,6 +5,8 @@ import com.instantlottery.round.Round;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public record BetResponse(
@@ -23,10 +25,20 @@ public record BetResponse(
         Instant createdAt,
         Instant settledAt
 ) {
+    private static final DateTimeFormatter BET_DATE_FMT =
+            DateTimeFormatter.ofPattern("yyyyMMdd").withZone(ZoneOffset.UTC);
+
     public static BetResponse from(Bet bet, Round round) {
-        String resolvedBetNumber = bet.getBetNumber() != null && !bet.getBetNumber().isBlank()
-                ? bet.getBetNumber()
-                : "BET-" + bet.getId().toString().replace("-", "").substring(0, 8).toUpperCase();
+        String resolvedBetNumber = bet.getBetNumber();
+        if (resolvedBetNumber == null || resolvedBetNumber.isBlank()) {
+            String datePart = bet.getCreatedAt() != null
+                    ? BET_DATE_FMT.format(bet.getCreatedAt())
+                    : (round != null && round.getPeriodNumber() != null && round.getPeriodNumber().length() >= 8
+                            ? round.getPeriodNumber().substring(0, 8)
+                            : "00000000");
+            String shortCode = bet.getId().toString().replace("-", "").substring(0, 6).toUpperCase();
+            resolvedBetNumber = "BET-" + datePart + "-" + shortCode;
+        }
         return new BetResponse(
                 bet.getId(),
                 resolvedBetNumber,
